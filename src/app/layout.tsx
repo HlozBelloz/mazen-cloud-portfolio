@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Montserrat, Open_Sans, Raleway } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const raleway = Raleway({
+  variable: "--font-raleway",
   subsets: ["latin"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
 
-const SITE_TITLE = "Mazen Altelbany | Network & Systems Engineering Portfolio";
+const openSans = Open_Sans({
+  variable: "--font-open-sans",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+});
+
+const SITE_TITLE = "Mazen Altelbany | Network & Systems Engineer";
 const SITE_DESCRIPTION =
   "Information Engineering & Technology student at GUC, 3× Cisco CCNA certified, specializing in QoS network engineering, Docker/Zero-Trust homelab infrastructure, and AI automation systems.";
 
@@ -39,7 +48,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    siteName: "Mazen Altelbany — Engineering Portfolio",
+    siteName: "Mazen Altelbany — Portfolio",
   },
   twitter: {
     card: "summary_large_image",
@@ -60,9 +69,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased dark`}
+      className={`${montserrat.variable} ${raleway.variable} ${openSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#07090e] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-100">
+      <body className="min-h-full flex flex-col bg-[#E5E5E5] text-black selection:bg-black selection:text-white">
         {children}
       </body>
     </html>

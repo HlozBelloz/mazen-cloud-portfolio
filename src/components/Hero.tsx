@@ -2,19 +2,20 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import {
-  ArrowDownRight,
-  Check,
-  Copy,
-  Download,
-  MapPin,
-} from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
+import { AtSign, Check, Download, Menu, X } from "lucide-react";
 import { PORTFOLIO_PROFILE } from "@/data/portfolio";
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
+
+const NAV_LINKS = [
+  { label: "About me", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Portfolio", href: "#case-studies" },
+];
 
 export function Hero() {
   const [copied, setCopied] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -27,165 +28,214 @@ export function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-800/70 bg-engineering-grid">
-      {/* Subtle radial glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[120px]"
-      />
+    <div id="top">
+      {/* Diagonal Split Hero */}
+      <section className="relative overflow-hidden bg-[#D7D7D7]">
+        {/* Right Black Diagonal Half (Desktop) */}
+        <div
+          aria-hidden="true"
+          className="tg-diagonal-black pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] bg-black lg:block"
+        />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
-        <div className="grid gap-10 lg:grid-cols-[1fr_290px] lg:items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="max-w-3xl"
+        {/* Integrated Top Navbar */}
+        <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-7 sm:px-10">
+          <a
+            href="#top"
+            aria-label="Mazen Altelbany Home"
+            className="flex h-10 w-10 items-center justify-center border-[3px] border-black font-[family-name:var(--font-montserrat)] text-sm font-extrabold tracking-tighter text-black transition-transform hover:scale-105"
           >
-          <div className="mb-6 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              {PORTFOLIO_PROFILE.status}
-            </span>
+            MA
+          </a>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-[#0c1018] px-3 py-1 text-xs text-slate-400">
-              <MapPin className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-              {PORTFOLIO_PROFILE.location}
-            </span>
+          {/* Desktop Navigation */}
+          <nav
+            className="hidden items-center gap-8 lg:flex"
+            aria-label="Primary navigation"
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="font-[family-name:var(--font-montserrat)] text-sm font-semibold text-white transition-opacity hover:opacity-75"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#contact"
+              className="rounded-full bg-white px-5 py-2.5 font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-wider text-black transition-transform hover:scale-105"
+            >
+              CONTACT ME
+            </a>
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label="Toggle navigation menu"
+            className="inline-flex items-center justify-center rounded-md border-2 border-black p-2 text-black lg:hidden"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </header>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div className="relative z-30 border-y border-black/15 bg-black px-6 py-5 text-white lg:hidden">
+            <nav className="flex flex-col gap-4" aria-label="Mobile navigation">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-[family-name:var(--font-montserrat)] text-sm font-semibold uppercase tracking-wider text-white"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-1 inline-flex w-fit rounded-full bg-white px-5 py-2 font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-wider text-black"
+              >
+                CONTACT ME
+              </a>
+            </nav>
           </div>
+        )}
 
-          <h1 className="text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl">
-            {PORTFOLIO_PROFILE.name}
-          </h1>
+        {/* Hero Main Content */}
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-8 sm:px-10 lg:min-h-[640px] lg:grid-cols-12 lg:pb-0 lg:pt-0">
+          {/* Left Column (Light Gray Side) */}
+          <div className="lg:col-span-6 lg:pb-16">
+            <p className="font-[family-name:var(--font-raleway)] text-xl font-bold text-black sm:text-2xl">
+              Hi, I am
+            </p>
+            <h1 className="mt-4 font-[family-name:var(--font-raleway)] text-4xl font-extrabold tracking-tight text-black sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
+              {PORTFOLIO_PROFILE.shortName}
+            </h1>
+            <p className="mt-2 font-[family-name:var(--font-raleway)] text-sm font-bold text-[#6E6E6E] sm:text-base">
+              Network &amp; Systems Engineer / GUC · 3× CCNA
+            </p>
 
-          <p className="mt-4 font-mono text-sm leading-relaxed text-cyan-400 sm:text-base">
-            {PORTFOLIO_PROFILE.headline}
-          </p>
+            {/* Signature Square Icon Buttons */}
+            <div className="mt-10 flex items-center gap-5">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label={copied ? "Email Copied!" : "Copy Email"}
+                title={`Copy ${PORTFOLIO_PROFILE.email}`}
+                className="flex h-12 w-12 items-center justify-center bg-[#C4C4C4] text-black shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-all hover:-translate-y-0.5 hover:bg-black hover:text-white"
+              >
+                {copied ? (
+                  <Check className="h-5 w-5 text-emerald-700" aria-hidden="true" />
+                ) : (
+                  <AtSign className="h-5 w-5" aria-hidden="true" />
+                )}
+              </button>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            {PORTFOLIO_PROFILE.objective}
-          </p>
-
-          {/* Primary CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              href={PORTFOLIO_PROFILE.cvPath}
-              download="Mazen_Altelbany_CV.pdf"
-              className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:bg-cyan-400"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Download CV (PDF)
-            </a>
-
-            <a
-              href="#case-studies"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-[#0c1018] px-5 py-3 text-sm font-semibold text-slate-100 transition-all hover:border-cyan-500/50 hover:text-cyan-300"
-            >
-              Explore Case Studies
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm font-medium text-slate-200 transition-all hover:border-slate-600 hover:bg-slate-800"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                  <span className="text-emerald-300">Email Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                  <span>Copy Email</span>
-                </>
-              )}
-            </button>
-
-            <div className="flex items-center gap-2 sm:ml-2">
               <a
                 href={PORTFOLIO_PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Mazen Altelbany on GitHub"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-800 bg-[#0c1018] text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-300"
+                className="flex h-12 w-12 items-center justify-center bg-[#C4C4C4] text-black shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-all hover:-translate-y-0.5 hover:bg-black hover:text-white"
               >
-                <GitHubIcon className="h-4 w-4" />
+                <GitHubIcon className="h-5 w-5" />
               </a>
+
               <a
                 href={PORTFOLIO_PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Mazen Altelbany on LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-800 bg-[#0c1018] text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-300"
+                className="flex h-12 w-12 items-center justify-center bg-[#C4C4C4] text-black shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-all hover:-translate-y-0.5 hover:bg-black hover:text-white"
               >
-                <LinkedInIcon className="h-4 w-4" />
+                <LinkedInIcon className="h-5 w-5" />
               </a>
             </div>
-          </div>
 
-          {/* Accessible live region for toast confirmation */}
-          <div className="sr-only" role="status" aria-live="polite">
-            {copied ? `Copied ${PORTFOLIO_PROFILE.email} to clipboard.` : ""}
-          </div>
-        </motion.div>
+            {copied && (
+              <p
+                role="status"
+                aria-live="polite"
+                className="mt-3 font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-wider text-black"
+              >
+                Email Copied: {PORTFOLIO_PROFILE.email}
+              </p>
+            )}
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
-          className="mx-auto w-56 sm:w-64 lg:mx-0 lg:w-full"
-        >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-cyan-500/30 bg-[#0c1018] shadow-2xl shadow-cyan-500/10 ring-1 ring-slate-800/80">
-            <Image
-              src={PORTFOLIO_PROFILE.avatarPath}
-              alt={PORTFOLIO_PROFILE.name}
-              fill
-              priority
-              sizes="(max-width: 1024px) 256px, 290px"
-              className="object-cover object-top"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07090e]/90 via-[#07090e]/40 to-transparent"
-            />
-            <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-lg border border-slate-700/60 bg-[#07090e]/80 px-3 py-1.5 backdrop-blur-md">
-              <span className="font-mono text-[11px] font-semibold text-slate-200">
-                GUC · Cairo, Egypt
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href={PORTFOLIO_PROFILE.cvPath}
+                download="Mazen_Altelbany_CV.pdf"
+                className="tg-bar-btn"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                Download CV
+              </a>
+              <span className="font-[family-name:var(--font-montserrat)] text-[11px] font-semibold uppercase tracking-widest text-[#555555]">
+                {PORTFOLIO_PROFILE.status}
               </span>
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
             </div>
           </div>
-        </motion.div>
+
+          {/* Right Column (Black Side with Portrait) */}
+          <div className="relative flex justify-center lg:col-span-6 lg:justify-end lg:self-end">
+            <div className="relative h-[420px] w-full max-w-[380px] overflow-hidden bg-black sm:h-[480px] lg:h-[580px] lg:max-w-[440px]">
+              <Image
+                src={PORTFOLIO_PROFILE.avatarPath}
+                alt={PORTFOLIO_PROFILE.name}
+                fill
+                priority
+                sizes="(max-width: 1024px) 380px, 440px"
+                className="object-cover object-top"
+              />
+              {/* Subtle vignette blending edges into the black panel */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dark Overview Band (Tomasz Gajda "IT BERRIES" style strip) */}
+      <section className="relative overflow-hidden bg-[#1D1D1D] px-6 py-12 text-white sm:px-10 sm:py-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-10 right-6 select-none font-[family-name:var(--font-montserrat)] text-[180px] font-extrabold leading-none tracking-tighter text-white/[0.04] sm:text-[230px]"
+        >
+          MA
         </div>
 
-        {/* Key Metrics Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.12, ease: "easeOut" }}
-          className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
-        >
-          {PORTFOLIO_PROFILE.heroMetrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="rounded-xl border border-slate-800/80 bg-[#0c1018]/90 p-4 backdrop-blur-sm"
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <h2 className="font-[family-name:var(--font-montserrat)] text-lg font-bold uppercase tracking-[0.22em] text-white sm:text-xl">
+            Network &amp; Infrastructure
+          </h2>
+          <p className="mt-4 max-w-4xl text-sm leading-relaxed text-[#D4D4D4]">
+            {PORTFOLIO_PROFILE.objective}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <a
+              href="#case-studies"
+              className="tg-bar-btn-light"
             >
-              <div className="font-mono text-xl font-bold text-slate-50 sm:text-2xl">
-                {metric.value}
-              </div>
-              <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-cyan-400">
-                {metric.label}
-              </div>
-              <div className="mt-0.5 text-xs text-slate-400">{metric.detail}</div>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
+              Read More
+            </a>
+            <a
+              href={PORTFOLIO_PROFILE.cvPath}
+              download="Mazen_Altelbany_CV.pdf"
+              className="tg-bar-btn-light"
+            >
+              Download CV (PDF)
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

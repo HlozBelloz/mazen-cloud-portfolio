@@ -1,45 +1,115 @@
 @import "tailwindcss";
 
-:root {
-  --background: #07090e;
-  --surface: #0c1018;
-  --surface-elevated: #111827;
-  --foreground: #f1f5f9;
-  --muted: #94a3b8;
-  --border-hairline: rgba(148, 163, 184, 0.14);
-  --accent-cyan: #06b6d4;
-  --accent-emerald: #10b981;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-montserrat: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-raleway: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: #e5e5e5;
+  color: #000000;
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
-/* Subtle engineering blueprint grid background */
-.bg-engineering-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Tomasz Gajda signature boxed uppercase heading */
+.tg-boxed-title {
+  display: inline-block;
+  border: 5px solid #000000;
+  padding: 0.75rem 2.25rem;
+  font-family: var(--font-montserrat);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #000000;
 }
 
-/* Accessible focus ring */
+@media (min-width: 640px) {
+  .tg-boxed-title {
+    font-size: 1.5rem;
+    padding: 0.9rem 3rem;
+  }
+}
+
+.tg-boxed-title-light {
+  display: inline-block;
+  border: 5px solid #ffffff;
+  padding: 0.75rem 2.25rem;
+  font-family: var(--font-montserrat);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .tg-boxed-title-light {
+    font-size: 1.5rem;
+    padding: 0.9rem 3rem;
+  }
+}
+
+/* Tomasz Gajda vertical-bar flanked CTA */
+.tg-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-left: 2px solid #000000;
+  border-right: 2px solid #000000;
+  padding: 0.45rem 1.5rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #000000;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tg-bar-btn:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.tg-bar-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  padding: 0.45rem 1.5rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tg-bar-btn-light:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Desktop diagonal split for Hero right black panel */
+@media (min-width: 1024px) {
+  .tg-diagonal-black {
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+}
+
 :focus-visible {
-  outline: 2px solid #22d3ee;
-  outline-offset: 2px;
+  outline: 2px solid #000000;
+  outline-offset: 3px;
 }

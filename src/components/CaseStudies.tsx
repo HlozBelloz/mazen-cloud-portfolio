@@ -4,13 +4,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Bot,
   CheckCircle2,
-  Cpu,
-  FlaskConical,
   Layers,
-  Network,
-  Server,
   X,
 } from "lucide-react";
 import {
@@ -24,19 +19,6 @@ import {
   HomelabArchitectureDiagram,
   QosLatencyWidget,
 } from "./InteractiveWidgets";
-
-function getCategoryIcon(category: CaseStudy["category"]) {
-  switch (category) {
-    case "Networking":
-      return <Network className="h-4 w-4 text-cyan-400" aria-hidden="true" />;
-    case "Infrastructure":
-      return <Server className="h-4 w-4 text-emerald-400" aria-hidden="true" />;
-    case "Software & EdTech":
-      return <FlaskConical className="h-4 w-4 text-sky-400" aria-hidden="true" />;
-    case "AI Systems":
-      return <Bot className="h-4 w-4 text-amber-400" aria-hidden="true" />;
-  }
-}
 
 export function CaseStudies() {
   const [selectedCategory, setSelectedCategory] =
@@ -60,26 +42,17 @@ export function CaseStudies() {
   return (
     <section
       id="case-studies"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      className="bg-[#1A1A1A] px-6 py-20 text-white sm:px-10 sm:py-24"
     >
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
-            01 / Flagship Engineering Work
-          </span>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-            Interactive Case Studies
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
-            Production systems spanning QoS network engineering, zero-trust
-            Docker infrastructure, full-stack EdTech simulation, and autonomous
-            AI pipelines.
-          </p>
+      <div className="mx-auto max-w-6xl">
+        {/* Centered Boxed PORTFOLIO Title */}
+        <div className="text-center">
+          <h2 className="tg-boxed-title-light">PORTFOLIO</h2>
         </div>
 
-        {/* Category Filter Pills */}
+        {/* Tomasz Gajda Minimalist Filter Bar */}
         <div
-          className="flex flex-wrap gap-2"
+          className="mt-12 flex flex-wrap items-center justify-center gap-6 border-b border-white/15 pb-3"
           role="group"
           aria-label="Filter case studies by domain"
         >
@@ -91,171 +64,178 @@ export function CaseStudies() {
                 type="button"
                 onClick={() => setSelectedCategory(category)}
                 aria-pressed={isActive}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all ${
+                className={`relative pb-2 font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-[0.18em] transition-colors ${
                   isActive
-                    ? "border-cyan-500/50 bg-cyan-500/15 text-cyan-300"
-                    : "border-slate-800 bg-[#0c1018] text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                    ? "text-white"
+                    : "text-[#888888] hover:text-white"
                 }`}
               >
                 {category}
+                {isActive && (
+                  <span className="absolute -bottom-[13px] inset-x-0 h-[2px] bg-white" />
+                )}
               </button>
             );
           })}
         </div>
-      </div>
 
-      {/* Flagship Case Studies Grid */}
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        {filteredStudies.map((study) => (
-          <motion.article
-            key={study.id}
-            layout
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0c1018] p-6 transition-colors hover:border-slate-700"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-[#07090e] px-3 py-1 text-xs font-medium text-slate-300">
-                  {getCategoryIcon(study.category)}
-                  {study.category}
-                </span>
-                <span className="font-mono text-xs text-slate-400">
-                  {study.year}
-                </span>
-              </div>
-
-              <h3 className="mt-4 text-xl font-bold text-slate-50">
-                {study.title}
-              </h3>
-              <p className="mt-1 text-sm font-medium text-cyan-400/90">
-                {study.subtitle}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                {study.summary}
-              </p>
-
-              {/* Metrics Row */}
-              <div className="mt-5 grid grid-cols-3 gap-2.5">
-                {study.metrics.map((m) => (
-                  <div
-                    key={m.label}
-                    className="rounded-lg border border-slate-800/80 bg-[#07090e] px-3 py-2"
-                  >
-                    <div className="font-mono text-sm font-bold text-slate-100">
-                      {m.value}
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-slate-400">
-                      {m.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Embedded Interactive Widget */}
-              {study.interactiveWidget === "qos-latency" && (
-                <div className="mt-5">
-                  <QosLatencyWidget />
-                </div>
-              )}
-              {study.interactiveWidget === "homelab-diagram" && (
-                <div className="mt-5">
-                  <HomelabArchitectureDiagram />
-                </div>
-              )}
-
-              {/* Tech Stack Badges */}
-              <div className="mt-5 flex flex-wrap gap-1.5">
-                {study.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-slate-800 bg-slate-900/70 px-2.5 py-1 font-mono text-[11px] text-slate-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Card Actions */}
-            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-800/70 pt-4">
-              <button
-                type="button"
-                onClick={() => setActiveStudy(study)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#07090e] px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-cyan-300"
-              >
-                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                Inspect Architecture &amp; Details
-              </button>
-
-              {study.liveUrl && (
-                <a
-                  href={study.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-500/25"
-                >
-                  {study.liveLabel ?? "Launch Live Demo"}
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              )}
-            </div>
-          </motion.article>
-        ))}
-      </div>
-
-      {/* Academic & Extra-Curricular Projects from CV */}
-      <div className="mt-16">
-        <div className="flex items-center gap-2.5">
-          <Cpu className="h-5 w-5 text-cyan-400" aria-hidden="true" />
-          <h3 className="text-xl font-bold text-slate-100">
-            Academic Engineering &amp; Leadership
-          </h3>
-        </div>
-        <p className="mt-1 text-sm text-slate-400">
-          Foundational systems, networking, and teaching work from GUC &amp;
-          IGCSE Chemistry.
-        </p>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {ACADEMIC_PROJECTS.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-xl border border-slate-800/80 bg-[#0c1018]/80 p-5"
+        {/* Flagship Case Studies Grid */}
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {filteredStudies.map((study) => (
+            <motion.article
+              key={study.id}
+              layout
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+              className="flex flex-col justify-between border border-white/15 bg-[#111111] p-6 transition-colors hover:border-white/40"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h4 className="font-semibold text-slate-100">{item.title}</h4>
-                  <p className="text-xs text-cyan-400/90">{item.context}</p>
-                </div>
-                <span className="shrink-0 rounded border border-slate-800 bg-[#07090e] px-2 py-0.5 font-mono text-xs text-slate-400">
-                  {item.year}
-                </span>
-              </div>
-
-              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-300">
-                {item.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan-400" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {item.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] text-slate-400"
-                  >
-                    {tag}
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-[family-name:var(--font-montserrat)] text-[11px] font-bold uppercase tracking-[0.2em] text-[#A3A3A3]">
+                    {study.category}
                   </span>
-                ))}
+                  <span className="font-mono text-xs text-[#888888]">
+                    {study.year}
+                  </span>
+                </div>
+
+                <h3 className="mt-3 font-[family-name:var(--font-montserrat)] text-xl font-bold text-white">
+                  {study.title}
+                </h3>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#B3B3B3]">
+                  {study.subtitle}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#D4D4D4]">
+                  {study.summary}
+                </p>
+
+                {/* Metrics Row */}
+                <div className="mt-5 grid grid-cols-3 gap-2.5">
+                  {study.metrics.map((m) => (
+                    <div
+                      key={m.label}
+                      className="border border-white/10 bg-[#1A1A1A] px-3 py-2"
+                    >
+                      <div className="font-mono text-sm font-bold text-white">
+                        {m.value}
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-[#999999]">
+                        {m.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Embedded Interactive Widget */}
+                {study.interactiveWidget === "qos-latency" && (
+                  <div className="mt-5">
+                    <QosLatencyWidget />
+                  </div>
+                )}
+                {study.interactiveWidget === "homelab-diagram" && (
+                  <div className="mt-5">
+                    <HomelabArchitectureDiagram />
+                  </div>
+                )}
+
+                {/* Tech Stack Badges */}
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {study.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="border border-white/15 bg-[#1A1A1A] px-2.5 py-1 font-mono text-[11px] text-[#D4D4D4]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+
+              {/* Card Actions */}
+              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
+                <button
+                  type="button"
+                  onClick={() => setActiveStudy(study)}
+                  className="tg-bar-btn-light"
+                >
+                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                  Inspect
+                </button>
+
+                {study.liveUrl && (
+                  <a
+                    href={study.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tg-bar-btn-light"
+                  >
+                    {study.liveLabel ?? "Live Demo"}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </motion.article>
           ))}
         </div>
+
+        {/* Academic & Extra-Curricular Projects from CV */}
+        <div className="mt-16 border-t border-white/15 pt-12">
+          <div className="text-center sm:text-left">
+            <h3 className="font-[family-name:var(--font-montserrat)] text-sm font-bold uppercase tracking-[0.22em] text-white">
+              Academic Engineering &amp; Leadership
+            </h3>
+            <p className="mt-1 text-xs text-[#999999]">
+              Foundational systems, networking, and teaching work from GUC &amp;
+              IGCSE Chemistry.
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {ACADEMIC_PROJECTS.map((item) => (
+              <div
+                key={item.id}
+                className="border border-white/10 bg-[#111111] p-5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h4 className="font-[family-name:var(--font-montserrat)] text-sm font-bold text-white">
+                      {item.title}
+                    </h4>
+                    <p className="mt-0.5 text-xs text-[#A3A3A3]">{item.context}</p>
+                  </div>
+                  <span className="shrink-0 border border-white/15 px-2 py-0.5 font-mono text-xs text-[#A3A3A3]">
+                    {item.year}
+                  </span>
+                </div>
+
+                <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[#CCCCCC]">
+                  {item.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 bg-white" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="border border-white/10 bg-[#1A1A1A] px-2 py-0.5 font-mono text-[11px] text-[#B3B3B3]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-12 text-center font-[family-name:var(--font-montserrat)] text-xs font-semibold uppercase tracking-[0.2em] text-[#888888]">
+          And many more engineering builds on GitHub
+        </p>
       </div>
 
       {/* Case Study Detail Modal */}
@@ -265,33 +245,32 @@ export function CaseStudies() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
             onClick={() => setActiveStudy(null)}
             role="dialog"
             aria-modal="true"
             aria-labelledby="case-study-modal-title"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              initial={{ opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              exit={{ opacity: 0, scale: 0.97, y: 10 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0c1018] p-6 shadow-2xl sm:p-8"
+              className="max-h-[88vh] w-full max-w-2xl overflow-y-auto border-2 border-white/30 bg-[#141414] p-6 text-white shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-400">
-                    {getCategoryIcon(activeStudy.category)}
+                  <span className="font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-[0.2em] text-[#A3A3A3]">
                     {activeStudy.category} · {activeStudy.year}
                   </span>
                   <h3
                     id="case-study-modal-title"
-                    className="mt-2 text-2xl font-bold text-slate-50"
+                    className="mt-2 font-[family-name:var(--font-montserrat)] text-2xl font-bold text-white"
                   >
                     {activeStudy.title}
                   </h3>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="mt-1 text-sm text-[#B3B3B3]">
                     {activeStudy.subtitle}
                   </p>
                 </div>
@@ -300,43 +279,43 @@ export function CaseStudies() {
                   type="button"
                   onClick={() => setActiveStudy(null)}
                   aria-label="Close case study details"
-                  className="rounded-lg border border-slate-800 bg-[#07090e] p-2 text-slate-400 transition-colors hover:text-white"
+                  className="border border-white/25 bg-[#1A1A1A] p-2 text-white transition-colors hover:bg-white hover:text-black"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-300">
+              <div className="mt-6 space-y-5 text-sm leading-relaxed text-[#D4D4D4]">
                 <div>
-                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <h4 className="font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-wider text-white">
                     Problem Statement
                   </h4>
                   <p className="mt-1.5">{activeStudy.problem}</p>
                 </div>
 
                 <div>
-                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <h4 className="font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-wider text-white">
                     Engineering Architecture
                   </h4>
                   <p className="mt-1.5">{activeStudy.architecture}</p>
                 </div>
 
                 <div>
-                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <h4 className="font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-wider text-white">
                     Measured Impact
                   </h4>
                   <p className="mt-1.5">{activeStudy.impact}</p>
                 </div>
 
                 <div>
-                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <h4 className="font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-wider text-white">
                     Key Deliverables
                   </h4>
                   <ul className="mt-2 space-y-2">
                     {activeStudy.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2.5">
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-white"
                           aria-hidden="true"
                         />
                         <span>{h}</span>
@@ -353,12 +332,12 @@ export function CaseStudies() {
                 )}
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-5">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5">
                 <div className="flex flex-wrap gap-1.5">
                   {activeStudy.techStack.map((t) => (
                     <span
                       key={t}
-                      className="rounded border border-slate-800 bg-[#07090e] px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                      className="border border-white/15 bg-[#1A1A1A] px-2.5 py-1 font-mono text-[11px] text-[#D4D4D4]"
                     >
                       {t}
                     </span>
@@ -370,7 +349,7 @@ export function CaseStudies() {
                     href={activeStudy.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-cyan-400"
+                    className="tg-bar-btn-light"
                   >
                     {activeStudy.liveLabel ?? "Launch Live Demo"}
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
