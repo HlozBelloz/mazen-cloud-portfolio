@@ -69,6 +69,7 @@ export const PORTFOLIO_PROFILE = {
   linkedin: "https://www.linkedin.com/in/mazen-eltelbany-8aaab5403/",
   github: "https://github.com/HlozBelloz",
   cvPath: "/cv/Mazen_Altelbany_CV.pdf",
+  avatarPath: "/images/mazen-portrait.jpg",
   education: {
     institution: "German University in Cairo (GUC)",
     degree: "Bachelor of Engineering — Dept. of Information Engineering and Technology",

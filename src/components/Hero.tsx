@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -34,12 +35,13 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="max-w-3xl"
-        >
+        <div className="grid gap-10 lg:grid-cols-[1fr_290px] lg:items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="max-w-3xl"
+          >
           <div className="mb-6 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
               <span className="relative flex h-2 w-2">
@@ -131,6 +133,35 @@ export function Hero() {
             {copied ? `Copied ${PORTFOLIO_PROFILE.email} to clipboard.` : ""}
           </div>
         </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
+          className="mx-auto w-56 sm:w-64 lg:mx-0 lg:w-full"
+        >
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-cyan-500/30 bg-[#0c1018] shadow-2xl shadow-cyan-500/10 ring-1 ring-slate-800/80">
+            <Image
+              src={PORTFOLIO_PROFILE.avatarPath}
+              alt={PORTFOLIO_PROFILE.name}
+              fill
+              priority
+              sizes="(max-width: 1024px) 256px, 290px"
+              className="object-cover object-top"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07090e]/90 via-[#07090e]/40 to-transparent"
+            />
+            <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-lg border border-slate-700/60 bg-[#07090e]/80 px-3 py-1.5 backdrop-blur-md">
+              <span className="font-mono text-[11px] font-semibold text-slate-200">
+                GUC · Cairo, Egypt
+              </span>
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            </div>
+          </div>
+        </motion.div>
+        </div>
 
         {/* Key Metrics Strip */}
         <motion.div
